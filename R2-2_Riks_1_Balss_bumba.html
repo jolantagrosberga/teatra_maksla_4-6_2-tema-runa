@@ -182,7 +182,7 @@
   /* ---------- Sākumekrāns ---------- */
   var start=$("start");
   $("startGo").addEventListener("click",function(){ ctx(); start.classList.add("hide"); });
-  $("homeBtn").addEventListener("click",function(){ help.classList.remove("show"); start.classList.remove("hide"); });
+  $("homeBtn").addEventListener("click",function(){ help.classList.remove("show"); start.classList.remove("hide"); lock(); $("startGo").focus(); });
 
   /* ---------- Palīdzība ---------- */
   var help=$("help");
@@ -190,7 +190,7 @@
   $("helpClose").addEventListener("click",function(){ help.classList.remove("show"); });
 
   /* Kamēr atvērts sākumekrāns vai palīdzība, pārējās pogas nav aktivizējamas */
-  function lock(){ var s=!start.classList.contains("hide"), h=help.classList.contains("show"), q=function(c){ return document.querySelector(c); }; q(".top").inert=q(".main").inert=q(".foot").inert=s||h; start.inert=!s; help.inert=!h; if(document.activeElement&&document.activeElement!==document.body&&document.activeElement.closest("[inert]")) document.activeElement.blur(); }
+  function lock(){ var s=!start.classList.contains("hide"), h=help.classList.contains("show"), q=function(c){ return document.querySelector(c); }; q(".top").inert=q(".main").inert=s||h; q(".foot").inert=h; $("startGo").tabIndex=1; start.inert=!s; help.inert=!h; if(document.activeElement&&document.activeElement!==document.body&&document.activeElement.closest("[inert]")) document.activeElement.blur(); }
   new MutationObserver(lock).observe(start,{attributes:true,attributeFilter:["class"]});
   new MutationObserver(lock).observe(help,{attributes:true,attributeFilter:["class"]});
   lock();
@@ -222,7 +222,7 @@
   function commonKeys(e){
     if(e.ctrlKey||e.metaKey||e.altKey) return true;
     if(e.repeat){ if(e.key===" ") e.preventDefault(); return true; }
-    if(!start.classList.contains("hide")){ if(e.key==="Enter"&&e.target.id!=="startGo") start.classList.add("hide"); return true; }
+    if(!start.classList.contains("hide")){ if(e.key.toLowerCase()==="f") toggleFs(); else if(e.key==="Enter"&&e.target.id!=="fsBtn"&&e.target.id!=="startGo") start.classList.add("hide"); return true; }
     if(e.key==="Escape"){ help.classList.remove("show"); return true; }
     if(help.classList.contains("show")) return true;
     if(e.target && e.target.tagName==="BUTTON" && (e.key==="Enter"||e.key===" ")) return true;
